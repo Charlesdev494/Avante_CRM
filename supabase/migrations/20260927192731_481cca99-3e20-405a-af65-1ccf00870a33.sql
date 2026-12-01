@@ -1,0 +1,1 @@
+ALTER TABLE public.patients ADD COLUMN IF NOT EXISTS lab_checklist jsonb NOT NULL DEFAULT '{}'::jsonb;

@@ -1,0 +1,1 @@
+ALTER TABLE public.patients ADD COLUMN IF NOT EXISTS consult_transcript text, ADD COLUMN IF NOT EXISTS consult_reasoning text;

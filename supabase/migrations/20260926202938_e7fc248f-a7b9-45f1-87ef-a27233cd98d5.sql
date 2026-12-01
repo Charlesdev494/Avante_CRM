@@ -1,0 +1,2 @@
+ALTER TABLE public.treatment_packages ADD COLUMN therapy_commission_rate numeric NOT NULL DEFAULT 0;
+ALTER TABLE public.treatment_packages ADD CONSTRAINT therapy_commission_rate_max CHECK (therapy_commission_rate >= 0 AND therapy_commission_rate <= 0.10);

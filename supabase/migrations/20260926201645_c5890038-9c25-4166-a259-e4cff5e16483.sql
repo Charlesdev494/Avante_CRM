@@ -1,0 +1,1 @@
+ALTER TABLE public.business_units ADD COLUMN IF NOT EXISTS rooms_count integer, ADD COLUMN IF NOT EXISTS room_hours numeric;

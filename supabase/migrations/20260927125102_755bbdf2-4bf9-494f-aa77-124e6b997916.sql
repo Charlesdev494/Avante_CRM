@@ -1,0 +1,1 @@
+ALTER TABLE public.muscular_assessments ADD COLUMN IF NOT EXISTS evolution jsonb;

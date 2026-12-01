@@ -1,0 +1,1 @@
+ALTER TABLE public.package_sales ADD COLUMN IF NOT EXISTS patient_guide text, ADD COLUMN IF NOT EXISTS patient_guide_at timestamptz;

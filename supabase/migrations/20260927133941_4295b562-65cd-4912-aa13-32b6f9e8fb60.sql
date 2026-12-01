@@ -1,0 +1,1 @@
+UPDATE public.treatment_packages SET blocks_count = 2 WHERE id IN ('e97058c0-db4b-4d36-8278-8cbb934a1a4e','2642f6fc-aa82-49d8-8ce1-079285f2d56f','de0459d5-e9ab-4d99-835a-8661cdcd20f2');

@@ -1,0 +1,1 @@
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.questionnaire_instruments TO sandbox_exec;

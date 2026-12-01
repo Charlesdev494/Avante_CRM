@@ -1,0 +1,2 @@
+update public.diagnosis_maps set function_items = array['Roland-Morris (incapacidade lombar)','PSFS (atividades escolhidas pelo paciente)'] where id='e74eb21b-7f9b-4f34-bb78-84f39028e5f4';
+update public.diagnosis_maps set function_items = array['NDI (cervical)','PSFS (atividades escolhidas pelo paciente)'] where id='ada49125-f838-4efe-ac3b-0f8820cdd02d';

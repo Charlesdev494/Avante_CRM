@@ -1,0 +1,2 @@
+ALTER TABLE public.treatment_packages ADD COLUMN revision_cost_cents bigint NOT NULL DEFAULT 15000;
+INSERT INTO public.standard_costs (key,label,match_terms,unit_cost_cents,sort_order) VALUES ('reavaliacao','Hora de reavaliação médica','{}',15000,5);

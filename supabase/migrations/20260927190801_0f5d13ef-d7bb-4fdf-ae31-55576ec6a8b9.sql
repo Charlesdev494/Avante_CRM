@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.block_decision_apply() FROM PUBLIC, anon, authenticated;

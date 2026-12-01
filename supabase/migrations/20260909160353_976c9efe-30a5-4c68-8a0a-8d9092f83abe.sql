@@ -1,0 +1,1 @@
+ALTER TYPE public.crm_lead_status ADD VALUE IF NOT EXISTS 'triagem_em_andamento' AFTER 'agendado';

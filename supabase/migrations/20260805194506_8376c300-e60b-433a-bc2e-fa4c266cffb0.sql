@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.questionnaire_review_task() FROM PUBLIC, anon, authenticated;
