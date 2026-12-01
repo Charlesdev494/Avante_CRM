@@ -12,7 +12,7 @@ export const generateFunctionalTestReport = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => Input.parse(input))
   .handler(async ({ data, context }) => {
-    const apiKey = process.env["LOVABLE_API_KEY"];
+    const apiKey = process.env["OPENAI_API_KEY"];
     if (!apiKey) throw new Error("IA indisponível: chave não configurada.");
 
     const { supabase } = context;
@@ -25,11 +25,11 @@ export const generateFunctionalTestReport = createServerFn({ method: "POST" })
     if (!test) throw new Error("Teste não encontrado.");
 
     const { streamText } = await import("ai");
-    const { createLovableAiGatewayProvider } = await import("@/lib/ai-gateway.server");
-    const gateway = createLovableAiGatewayProvider(apiKey);
+    const { createAiProvider } = await import("@/lib/ai-gateway.server");
+    const gateway = createAiProvider(apiKey);
 
     const result = streamText({
-      model: gateway("google/gemini-3.6-flash"),
+      model: gateway("rapido"),
       system:
         "Você redige relatórios operacionais de testes de força e função muscular para uma equipe de clínica da dor. " +
         "Escreva em português do Brasil, de forma objetiva, em até 180 palavras, com: (1) descrição do teste realizado, " +

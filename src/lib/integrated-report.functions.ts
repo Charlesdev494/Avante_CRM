@@ -105,7 +105,7 @@ export const generateIntegratedReport = createServerFn({ method: "POST" })
       },
     };
 
-    const apiKey = process.env["LOVABLE_API_KEY"];
+    const apiKey = process.env["OPENAI_API_KEY"];
     let md: string | null = null;
     if (apiKey) {
       const { textCall } = await import("@/lib/muscular-ai.server");

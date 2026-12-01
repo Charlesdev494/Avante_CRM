@@ -49,13 +49,13 @@ function extrairJson(texto: string) {
 }
 
 async function gerar(system: string, prompt: string) {
-  const apiKey = process.env["LOVABLE_API_KEY"];
+  const apiKey = process.env["OPENAI_API_KEY"];
   if (!apiKey) throw new Error("IA indisponível: chave não configurada.");
   const { generateText } = await import("ai");
-  const { createLovableAiGatewayProvider } = await import("@/lib/ai-gateway.server");
-  const gateway = createLovableAiGatewayProvider(apiKey);
+  const { createAiProvider } = await import("@/lib/ai-gateway.server");
+  const gateway = createAiProvider(apiKey);
   const { text } = await generateText({
-    model: gateway("google/gemini-3.7-flash"),
+    model: gateway("rapido"),
     system,
     prompt,
   });

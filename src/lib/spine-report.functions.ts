@@ -18,7 +18,7 @@ export const generateSpineReport = createServerFn({ method: "POST" })
     z.object({ planId: z.string().uuid(), kind: z.enum(["L1", "L2", "L3", "RM"]) }).parse(i),
   )
   .handler(async ({ data, context }) => {
-    const apiKey = process.env["LOVABLE_API_KEY"];
+    const apiKey = process.env["OPENAI_API_KEY"];
     if (!apiKey) throw new Error("IA indisponível: chave não configurada.");
     const { supabase, userId } = context;
 

@@ -1,10 +1,9 @@
-import { createOpenAI } from "@ai-sdk/openai";
 import { streamText, Output, type ModelMessage } from "ai";
 import type { z } from "zod";
 
-const MODEL = "openai/gpt-6-astra";
+import { aiModelId, createOpenAIProvider } from "@/lib/ai-gateway.server";
 
-/** Chamada estruturada (JSON validado) pelo Lovable AI Gateway, via Responses. */
+/** Chamada estruturada (JSON validado) direto na OpenAI, via Responses. */
 export async function structuredCall<T>(opts: {
   apiKey: string;
   system: string;
@@ -12,20 +11,15 @@ export async function structuredCall<T>(opts: {
   schema: z.ZodType<T>;
   name: string;
 }): Promise<T> {
-  const provider = createOpenAI({
-    baseURL: "https://ai.gateway.lovable.dev/v1",
-    apiKey: opts.apiKey,
-    headers: { "Lovable-API-Key": opts.apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
-  });
+  const provider = createOpenAIProvider(opts.apiKey);
   const result = streamText({
-    model: provider.responses(MODEL),
+    model: provider.responses(aiModelId("avancado")),
     system: opts.system,
     messages: opts.messages,
     output: Output.object({ schema: opts.schema, name: opts.name }),
     maxRetries: 0,
     providerOptions: {
       openai: {
-        forceReasoning: true,
         reasoningEffort: "medium",
         reasoningSummary: "auto",
         store: false,
@@ -37,21 +31,20 @@ export async function structuredCall<T>(opts: {
   return opts.schema.parse(out);
 }
 
-/** Texto livre (Markdown) pelo Lovable AI Gateway, via Responses com streaming. */
-export async function textCall(opts: { apiKey: string; system: string; prompt: string }): Promise<string> {
-  const provider = createOpenAI({
-    baseURL: "https://ai.gateway.lovable.dev/v1",
-    apiKey: opts.apiKey,
-    headers: { "Lovable-API-Key": opts.apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
-  });
+/** Texto livre (Markdown) direto na OpenAI, via Responses com streaming. */
+export async function textCall(opts: {
+  apiKey: string;
+  system: string;
+  prompt: string;
+}): Promise<string> {
+  const provider = createOpenAIProvider(opts.apiKey);
   const result = streamText({
-    model: provider.responses(MODEL),
+    model: provider.responses(aiModelId("avancado")),
     system: opts.system,
     prompt: opts.prompt,
     maxRetries: 0,
     providerOptions: {
       openai: {
-        forceReasoning: true,
         reasoningEffort: "low",
         reasoningSummary: "auto",
         store: false,

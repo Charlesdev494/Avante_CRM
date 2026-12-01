@@ -24,7 +24,7 @@ export const generateProposalDraft = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => Input.parse(input))
   .handler(async ({ data, context }) => {
-    const apiKey = process.env["LOVABLE_API_KEY"];
+    const apiKey = process.env["OPENAI_API_KEY"];
     if (!apiKey) throw new Error("IA indisponível: chave não configurada.");
 
     const supabase = context.supabase;
@@ -92,11 +92,11 @@ export const generateProposalDraft = createServerFn({ method: "POST" })
       .join("\n");
 
     const { streamText } = await import("ai");
-    const { createLovableAiGatewayProvider } = await import("@/lib/ai-gateway.server");
-    const gateway = createLovableAiGatewayProvider(apiKey);
+    const { createAiProvider } = await import("@/lib/ai-gateway.server");
+    const gateway = createAiProvider(apiKey);
 
     const result = streamText({
-      model: gateway("google/gemini-3.6-flash"),
+      model: gateway("rapido"),
       system: SYSTEM,
       prompt: perfil,
     });

@@ -25,15 +25,15 @@ export const generateSalesAdvice = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => Input.parse(input))
   .handler(async ({ data }) => {
-    const apiKey = process.env["LOVABLE_API_KEY"];
+    const apiKey = process.env["OPENAI_API_KEY"];
     if (!apiKey) throw new Error("IA indisponível: chave não configurada.");
 
     const { streamText } = await import("ai");
-    const { createLovableAiGatewayProvider } = await import("@/lib/ai-gateway.server");
-    const gateway = createLovableAiGatewayProvider(apiKey);
+    const { createAiProvider } = await import("@/lib/ai-gateway.server");
+    const gateway = createAiProvider(apiKey);
 
     const result = streamText({
-      model: gateway("google/gemini-3.6-flash"),
+      model: gateway("rapido"),
       system:
         "Você apoia a equipe comercial (secretária e enfermeira) de uma clínica de tratamento da dor no Brasil. " +
         "Escreva em português do Brasil, tom acolhedor, ético e direto, sem pressão agressiva e sem promessa de resultado clínico. " +

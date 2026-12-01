@@ -36,14 +36,14 @@ export const Route = createFileRoute("/api/public/iara")({
         const mensagem = (body.mensagem ?? "").toString().trim().slice(0, 4000);
         if (!mensagem) return new Response("Mensagem ausente.", { status: 400 });
 
-        const apiKey = process.env["LOVABLE_API_KEY"];
+        const apiKey = process.env["OPENAI_API_KEY"];
         if (!apiKey) return new Response("IA indisponível.", { status: 500 });
 
         const agora = new Date();
         const fora = foraDoHorario(agora);
 
-        const { createLovableAiGatewayProvider } = await import("@/lib/ai-gateway.server");
-        const gateway = createLovableAiGatewayProvider(apiKey);
+        const { createAiProvider } = await import("@/lib/ai-gateway.server");
+        const gateway = createAiProvider(apiKey);
 
         // O treinamento dado pelo médico entra sempre no contexto da IARA.
         let treinamento = "";
@@ -71,7 +71,7 @@ export const Route = createFileRoute("/api/public/iara")({
           .map((t) => ({ role: t.role, content: t.content.slice(0, 2000) }));
 
         const { text } = await generateText({
-          model: gateway("google/gemini-3.6-flash"),
+          model: gateway("rapido"),
           system: iaraSystemPrompt({
             foraDoHorario: fora,
             retorno: proximoAtendimento(agora),

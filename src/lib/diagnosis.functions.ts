@@ -24,16 +24,16 @@ export const guessDiagnosis = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => Input.parse(input))
   .handler(async ({ data }) => {
-    const apiKey = process.env["LOVABLE_API_KEY"];
+    const apiKey = process.env["OPENAI_API_KEY"];
     if (!apiKey) return { name: null as string | null, error: "IA não configurada." };
 
     try {
       const { streamText } = await import("ai");
-      const { createLovableAiGatewayProvider } = await import("@/lib/ai-gateway.server");
-      const gateway = createLovableAiGatewayProvider(apiKey);
+      const { createAiProvider } = await import("@/lib/ai-gateway.server");
+      const gateway = createAiProvider(apiKey);
 
       const result = streamText({
-        model: gateway("google/gemini-3.6-flash"),
+        model: gateway("rapido"),
         system: SYSTEM,
         prompt:
           `Lista de diagnósticos conhecidos:\n${data.known.map((k) => `- ${k}`).join("\n")}\n\n` +

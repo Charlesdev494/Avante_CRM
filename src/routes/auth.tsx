@@ -2,7 +2,6 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Activity, ShieldCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -83,16 +82,16 @@ function AuthPage() {
     navigate({ to: "/crm", replace: true });
   }
 
+  // Login Google direto no Supabase (o broker da Lovable só funciona dentro dela).
+  // O Google precisa estar ativo em Authentication > Providers, e esta URL
+  // precisa constar em Authentication > URL Configuration > Redirect URLs.
+  // Na volta, o useEffect acima encontra a sessão e leva para /crm.
   async function signInWithGoogle() {
-    const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}/auth` },
     });
-    if (result.error) {
-      toast.error("Falha no acesso com Google");
-      return;
-    }
-    if (result.redirected) return;
-    navigate({ to: "/crm", replace: true });
+    if (error) toast.error("Falha no acesso com Google", { description: error.message });
   }
 
   return (

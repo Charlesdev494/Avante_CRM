@@ -31,18 +31,18 @@ export const Route = createFileRoute("/api/iara")({
           if (!check.ok) return new Response("Não autenticado.", { status: 401 });
         }
 
-        const apiKey = process.env["LOVABLE_API_KEY"];
+        const apiKey = process.env["OPENAI_API_KEY"];
         if (!apiKey) return new Response("IA indisponível: chave não configurada.", { status: 500 });
 
         const agora = new Date();
         const fora = body.forcarForaDoHorario ?? foraDoHorario(agora);
 
-        const { createLovableAiGatewayProvider } = await import("@/lib/ai-gateway.server");
-        const gateway = createLovableAiGatewayProvider(apiKey);
+        const { createAiProvider } = await import("@/lib/ai-gateway.server");
+        const gateway = createAiProvider(apiKey);
         const messages = body.messages as UIMessage[];
 
         const result = streamText({
-          model: gateway("google/gemini-3.6-flash"),
+          model: gateway("rapido"),
           system: iaraSystemPrompt({
             foraDoHorario: fora,
             retorno: proximoAtendimento(agora),

@@ -77,7 +77,7 @@ Ignore "alertas_para_medico" nos itens 1-3 (é interno). Seja objetivo: cada pro
 Responda apenas no JSON pedido: {"aprovado": bool, "problemas": [..]}.`;
 
 function apiKeyOrThrow() {
-  const k = process.env["LOVABLE_API_KEY"];
+  const k = process.env["OPENAI_API_KEY"];
   if (!k) throw new Error("IA indisponível: chave não configurada.");
   return k;
 }
