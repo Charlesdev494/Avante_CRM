@@ -38,3 +38,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Supabase CLI (arquivos locais)
+supabase/.temp/
