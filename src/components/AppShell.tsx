@@ -146,7 +146,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="flex shrink-0 items-center gap-2">
             <Button variant="ghost" size="sm" asChild className="hover:bg-white/10">
               <a
-                href="https://avante-blond.vercel.app"
+                href="https://avante.drcharlesoliveira.com.br"
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Abrir o Avante Questionários em outra aba"

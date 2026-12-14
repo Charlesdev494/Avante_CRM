@@ -1,5 +1,5 @@
 /**
- * Integração com o Avante Questionários (sistema separado, em avante-blond).
+ * Integração com o Avante Questionários (sistema separado, em avante.drcharlesoliveira.com.br).
  * Catálogo e utilitários que podem rodar no navegador.
  */
 

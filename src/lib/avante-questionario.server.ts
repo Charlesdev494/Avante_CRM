@@ -12,7 +12,7 @@ type Db = { from: (table: string) => any };
 // Endereço e chave pública do banco do Avante Questionários (não são segredos).
 const DEFAULT_URL = "https://lpszrxuqoxgrtqzpgerz.supabase.co";
 const DEFAULT_KEY = "sb_publishable_6K0QYLgMB3K9os4C4CiKnA_Nckxn1kN";
-const DEFAULT_APP = "https://avante-blond.vercel.app";
+const DEFAULT_APP = "https://avante.drcharlesoliveira.com.br";
 
 export function integracaoToken(): string {
   const t = process.env["INTEGRACAO_QUESTIONARIO_TOKEN"];
