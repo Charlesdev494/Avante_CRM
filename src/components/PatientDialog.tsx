@@ -61,6 +61,8 @@ const schema = z.object({
     .optional(),
 });
 
+export type PatientFormState = FormState;
+
 type FormState = {
   full_name: string;
   whatsapp: string;
@@ -82,7 +84,14 @@ type FormState = {
   stage: PatientStage;
 };
 
-function initialState(patient?: Patient): FormState {
+function initialState(patient?: Patient, prefill?: Partial<FormState>): FormState {
+  return {
+    ...baseState(patient),
+    ...(prefill ?? {}),
+  };
+}
+
+function baseState(patient?: Patient): FormState {
   return {
     full_name: patient?.full_name ?? "",
     whatsapp: patient?.whatsapp ?? patient?.phone ?? "",
@@ -109,14 +118,18 @@ interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   patient?: Patient;
+  /** Valores iniciais para um cadastro novo (ex.: vindos de um lead). */
+  prefill?: Partial<FormState>;
+  /** Chamado com o ID do paciente depois de salvar. */
+  onSaved?: (id: string) => void | Promise<void>;
 }
 
-export function PatientDialog({ open, onOpenChange, patient }: Props) {
+export function PatientDialog({ open, onOpenChange, patient, prefill, onSaved }: Props) {
   const savePatient = useSavePatient();
   const { data: team = [] } = useTeam();
   const { data: units = [] } = useBusinessUnits();
   const navigate = useNavigate();
-  const [form, setForm] = useState<FormState>(() => initialState(patient));
+  const [form, setForm] = useState<FormState>(() => initialState(patient, prefill));
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) =>
@@ -159,6 +172,7 @@ export function PatientDialog({ open, onOpenChange, patient }: Props) {
         operational_summary: v.operational_summary || null,
         stage: form.stage,
       });
+      if (onSaved) await onSaved(id);
       toast.success(patient ? "Paciente atualizado" : "Paciente cadastrado");
       onOpenChange(false);
       if (!patient) setForm(initialState());

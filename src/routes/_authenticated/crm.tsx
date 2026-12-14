@@ -1,6 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { Headset, Plus, Send, Trash2, Pencil } from "lucide-react";
+import { Headset, Plus, Send, Trash2, Pencil, UserPlus, UserCheck } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { PatientDialog, type PatientFormState } from "@/components/PatientDialog";
+import { OPERATIONAL_SUMMARY_MAX } from "@/lib/domain";
 import { AppShell } from "@/components/AppShell";
 import {
   useBusinessUnits,
@@ -259,6 +262,41 @@ function CrmPage() {
     can("admin.config") ||
     roles.includes("atendimento");
   const isManager = can("admin.config");
+
+  const navigate = useNavigate();
+  const [convert, setConvert] = useState<CrmLead | null>(null);
+  const [converting, setConverting] = useState<string | null>(null);
+
+  /** Lead vira paciente: reaproveita a ficha se o telefone já existir. */
+  async function transformarEmPaciente(l: CrmLead) {
+    const fone = digits(l.whatsapp ?? l.phone);
+    if (fone.length >= 8) {
+      setConverting(l.id);
+      try {
+        const { data } = await supabase
+          .from("patients")
+          .select("id, full_name, whatsapp, phone")
+          .limit(5000);
+        const achado = (data ?? []).find((p) =>
+          [p.whatsapp, p.phone].some((t) => {
+            const d = digits(t);
+            return d.length >= 8 && d.slice(-8) === fone.slice(-8);
+          }),
+        );
+        if (achado) {
+          await save.mutateAsync({ id: l.id, full_name: l.full_name, patient_id: achado.id });
+          toast.success(`Já existia a ficha de ${achado.full_name} com esse telefone. Lead ligado a ela.`);
+          navigate({ to: "/paciente/$id", params: { id: achado.id } });
+          return;
+        }
+      } catch {
+        /* segue para o cadastro novo */
+      } finally {
+        setConverting(null);
+      }
+    }
+    setConvert(l);
+  }
 
   const [simMode, setSimMode] = useState(false);
   const [simUser, setSimUser] = useState("Aline");
@@ -853,6 +891,25 @@ function CrmPage() {
                     <td className="p-3">
                       {canEdit && (
                         <div className="flex justify-end gap-1">
+                          {l.patient_id ? (
+                            <Button variant="outline" size="sm" asChild>
+                              <Link to="/paciente/$id" params={{ id: l.patient_id }}>
+                                <UserCheck className="size-4" />
+                                Ver paciente
+                              </Link>
+                            </Button>
+                          ) : (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              aria-label="Transformar em paciente"
+                              disabled={converting === l.id}
+                              onClick={() => void transformarEmPaciente(l)}
+                            >
+                              <UserPlus className="size-4" />
+                              Virar paciente
+                            </Button>
+                          )}
                           <Button
                             variant="ghost"
                             size="sm"
@@ -996,6 +1053,18 @@ function CrmPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {convert && (
+        <PatientDialog
+          key={convert.id}
+          open
+          onOpenChange={(o) => !o && setConvert(null)}
+          prefill={leadToPatient(convert)}
+          onSaved={async (id) => {
+            await save.mutateAsync({ id: convert.id, full_name: convert.full_name, patient_id: id });
+          }}
+        />
+      )}
 
       <Dialog open={!!form} onOpenChange={(open) => !open && setForm(null)}>
 
@@ -1267,4 +1336,28 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
       {children}
     </div>
   );
+}
+
+const digits = (t: string | null | undefined) => (t ?? "").replace(/\D/g, "");
+
+/** Converte os dados do lead em valores iniciais do cadastro de paciente. */
+function leadToPatient(l: CrmLead): Partial<PatientFormState> {
+  const source =
+    l.source === "indicacao" ? "indicacao_paciente" : l.source === "outros" ? "outro" : l.source;
+  const resumo = [l.notes, l.campaign ? `Campanha: ${l.campaign}` : null, "Origem: lead do CRM."]
+    .filter(Boolean)
+    .join(" · ")
+    .slice(0, OPERATIONAL_SUMMARY_MAX);
+  return {
+    full_name: l.full_name,
+    whatsapp: l.whatsapp ?? l.phone ?? "",
+    unit_id: l.unit_id ?? "",
+    owner_id: l.owner_id ?? "",
+    consult_date: l.scheduled_date ?? new Date().toISOString().slice(0, 10),
+    next_step: "Realizar a primeira consulta",
+    next_step_due: l.scheduled_date ?? "",
+    source,
+    payment_type: l.payer === "unimed" ? "convenio" : "particular",
+    operational_summary: resumo,
+  };
 }

@@ -5,6 +5,7 @@ import { AppShell } from "@/components/AppShell";
 import { PatientDecisions } from "@/components/PatientDecisions";
 import { TaskCard } from "@/components/TaskCard";
 import { QuestionnairePanel } from "@/components/QuestionnairePanel";
+import { AvanteQuestionarioPanel } from "@/components/AvanteQuestionarioPanel";
 import { MuscularAssessmentPanel } from "@/components/MuscularAssessmentPanel";
 import { SleepReportsPanel } from "@/components/SleepReportsPanel";
 import { IntegratedReportPanel } from "@/components/IntegratedReportPanel";
@@ -273,6 +274,9 @@ function PacienteDetalhe() {
           </div>
 
           <h2 className="mt-8 font-display text-lg font-bold text-primary">Questionários</h2>
+          <div className="mt-3">
+            <AvanteQuestionarioPanel patientId={id} canEdit={can("tasks.update")} />
+          </div>
           <div className="mt-3">
             <QuestionnairePanel patientId={id} canEdit={can("tasks.update")} />
           </div>

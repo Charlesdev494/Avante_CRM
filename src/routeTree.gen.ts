@@ -57,6 +57,7 @@ import { Route as AuthenticatedPacienteIdRouteImport } from './routes/_authentic
 import { Route as AuthenticatedPerfilClinicoIdRouteImport } from './routes/_authenticated/perfil-clinico.$id'
 import { Route as ApiPublicIaraRouteImport } from './routes/api/public/iara'
 import { Route as ApiPublicJourneySubmitRouteImport } from './routes/api/public/journey-submit'
+import { Route as ApiPublicQuestionarioRouteImport } from './routes/api/public/questionario'
 import { Route as ApiPublicScreeningSubmitRouteImport } from './routes/api/public/screening-submit'
 import { Route as ApiPublicHooksFollowupCadenceRouteImport } from './routes/api/public/hooks/followup-cadence'
 import { Route as ApiPublicHooksJourneyCheckinsRouteImport } from './routes/api/public/hooks/journey-checkins'
@@ -314,6 +315,11 @@ const ApiPublicJourneySubmitRoute = ApiPublicJourneySubmitRouteImport.update({
   path: '/api/public/journey-submit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicQuestionarioRoute = ApiPublicQuestionarioRouteImport.update({
+  id: '/api/public/questionario',
+  path: '/api/public/questionario',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicScreeningSubmitRoute =
   ApiPublicScreeningSubmitRouteImport.update({
     id: '/api/public/screening-submit',
@@ -398,6 +404,7 @@ export interface FileRoutesByFullPath {
   '/perfil-clinico/$id': typeof AuthenticatedPerfilClinicoIdRoute
   '/api/public/iara': typeof ApiPublicIaraRoute
   '/api/public/journey-submit': typeof ApiPublicJourneySubmitRoute
+  '/api/public/questionario': typeof ApiPublicQuestionarioRoute
   '/api/public/screening-submit': typeof ApiPublicScreeningSubmitRoute
   '/consultor/': typeof AuthenticatedConsultorIndexRoute
   '/api/public/hooks/followup-cadence': typeof ApiPublicHooksFollowupCadenceRoute
@@ -453,6 +460,7 @@ export interface FileRoutesByTo {
   '/perfil-clinico/$id': typeof AuthenticatedPerfilClinicoIdRoute
   '/api/public/iara': typeof ApiPublicIaraRoute
   '/api/public/journey-submit': typeof ApiPublicJourneySubmitRoute
+  '/api/public/questionario': typeof ApiPublicQuestionarioRoute
   '/api/public/screening-submit': typeof ApiPublicScreeningSubmitRoute
   '/consultor': typeof AuthenticatedConsultorIndexRoute
   '/api/public/hooks/followup-cadence': typeof ApiPublicHooksFollowupCadenceRoute
@@ -510,6 +518,7 @@ export interface FileRoutesById {
   '/_authenticated/perfil-clinico/$id': typeof AuthenticatedPerfilClinicoIdRoute
   '/api/public/iara': typeof ApiPublicIaraRoute
   '/api/public/journey-submit': typeof ApiPublicJourneySubmitRoute
+  '/api/public/questionario': typeof ApiPublicQuestionarioRoute
   '/api/public/screening-submit': typeof ApiPublicScreeningSubmitRoute
   '/_authenticated/consultor/': typeof AuthenticatedConsultorIndexRoute
   '/api/public/hooks/followup-cadence': typeof ApiPublicHooksFollowupCadenceRoute
@@ -567,6 +576,7 @@ export interface FileRouteTypes {
     | '/perfil-clinico/$id'
     | '/api/public/iara'
     | '/api/public/journey-submit'
+    | '/api/public/questionario'
     | '/api/public/screening-submit'
     | '/consultor/'
     | '/api/public/hooks/followup-cadence'
@@ -622,6 +632,7 @@ export interface FileRouteTypes {
     | '/perfil-clinico/$id'
     | '/api/public/iara'
     | '/api/public/journey-submit'
+    | '/api/public/questionario'
     | '/api/public/screening-submit'
     | '/consultor'
     | '/api/public/hooks/followup-cadence'
@@ -678,6 +689,7 @@ export interface FileRouteTypes {
     | '/_authenticated/perfil-clinico/$id'
     | '/api/public/iara'
     | '/api/public/journey-submit'
+    | '/api/public/questionario'
     | '/api/public/screening-submit'
     | '/_authenticated/consultor/'
     | '/api/public/hooks/followup-cadence'
@@ -700,6 +712,7 @@ export interface RootRouteChildren {
   QTokenRoute: typeof QTokenRoute
   ApiPublicIaraRoute: typeof ApiPublicIaraRoute
   ApiPublicJourneySubmitRoute: typeof ApiPublicJourneySubmitRoute
+  ApiPublicQuestionarioRoute: typeof ApiPublicQuestionarioRoute
   ApiPublicScreeningSubmitRoute: typeof ApiPublicScreeningSubmitRoute
   ApiPublicHooksFollowupCadenceRoute: typeof ApiPublicHooksFollowupCadenceRoute
   ApiPublicHooksJourneyCheckinsRoute: typeof ApiPublicHooksJourneyCheckinsRoute
@@ -1046,6 +1059,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicJourneySubmitRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/questionario': {
+      id: '/api/public/questionario'
+      path: '/api/public/questionario'
+      fullPath: '/api/public/questionario'
+      preLoaderRoute: typeof ApiPublicQuestionarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/screening-submit': {
       id: '/api/public/screening-submit'
       path: '/api/public/screening-submit'
@@ -1185,6 +1205,7 @@ const rootRouteChildren: RootRouteChildren = {
   QTokenRoute: QTokenRoute,
   ApiPublicIaraRoute: ApiPublicIaraRoute,
   ApiPublicJourneySubmitRoute: ApiPublicJourneySubmitRoute,
+  ApiPublicQuestionarioRoute: ApiPublicQuestionarioRoute,
   ApiPublicScreeningSubmitRoute: ApiPublicScreeningSubmitRoute,
   ApiPublicHooksFollowupCadenceRoute: ApiPublicHooksFollowupCadenceRoute,
   ApiPublicHooksJourneyCheckinsRoute: ApiPublicHooksJourneyCheckinsRoute,
