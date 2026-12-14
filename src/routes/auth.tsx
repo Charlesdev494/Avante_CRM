@@ -34,6 +34,8 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
   const [jobTitle, setJobTitle] = useState("");
+  const [recovering, setRecovering] = useState(false);
+  const [recoverySent, setRecoverySent] = useState(false);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -55,6 +57,22 @@ function AuthPage() {
   async function signIn(e: React.FormEvent) {
     e.preventDefault();
     await doSignIn(email, password);
+  }
+
+  // Esqueci minha senha: o Supabase manda um link que abre /redefinir-senha.
+  // Essa URL precisa constar em Authentication > URL Configuration > Redirect URLs.
+  async function sendRecovery(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: `${window.location.origin}/redefinir-senha?equipe=1`,
+    });
+    setLoading(false);
+    if (error) {
+      toast.error("Não foi possível enviar o link", { description: error.message });
+      return;
+    }
+    setRecoverySent(true);
   }
 
   async function signUp(e: React.FormEvent) {
@@ -102,6 +120,43 @@ function AuthPage() {
           <span className="font-display text-lg font-bold">AVANTE Dashboard</span>
         </Link>
         <div className="rounded-xl border border-border bg-card p-6 shadow-lg">
+          {recovering ? (
+            <div className="space-y-4">
+              <div>
+                <h1 className="font-display text-lg font-bold text-primary">Recuperar senha</h1>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Digite o e-mail do seu acesso. Enviaremos um link para você criar uma nova senha.
+                </p>
+              </div>
+              {recoverySent ? (
+                <p className="rounded-lg border border-border bg-muted/40 p-3 text-sm">
+                  Se existir um acesso com <strong>{email.trim()}</strong>, o link já foi enviado.
+                  Confira a caixa de entrada e o spam. O link vale por 1 hora.
+                </p>
+              ) : (
+                <form onSubmit={sendRecovery} className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="recovery-email">E-mail</Label>
+                    <Input
+                      id="recovery-email"
+                      type="email"
+                      required
+                      autoFocus
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                    />
+                  </div>
+                  <Button type="submit" className="w-full" disabled={loading}>
+                    {loading ? "Enviando..." : "Enviar link"}
+                  </Button>
+                </form>
+              )}
+              <Button variant="ghost" className="w-full" onClick={() => setRecovering(false)}>
+                Voltar para o login
+              </Button>
+            </div>
+          ) : (
+          <>
           <Tabs defaultValue="entrar">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="entrar">Entrar</TabsTrigger>
@@ -127,6 +182,16 @@ function AuthPage() {
                 <Button type="submit" className="w-full" disabled={loading}>
                   Entrar
                 </Button>
+                <button
+                  type="button"
+                  className="block w-full text-center text-sm font-medium text-primary underline-offset-4 hover:underline"
+                  onClick={() => {
+                    setRecovering(true);
+                    setRecoverySent(false);
+                  }}
+                >
+                  Esqueci minha senha
+                </button>
               </form>
             </TabsContent>
 
@@ -175,6 +240,8 @@ function AuthPage() {
           <Button variant="outline" className="w-full" onClick={signInWithGoogle}>
             Continuar com Google
           </Button>
+          </>
+          )}
 
           <p className="mt-5 flex items-start gap-2 text-xs text-muted-foreground">
             <ShieldCheck className="mt-0.5 size-4 shrink-0" />
