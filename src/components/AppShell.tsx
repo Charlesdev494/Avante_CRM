@@ -144,6 +144,17 @@ export function AppShell({ children }: { children: ReactNode }) {
             </span>
           </Link>
           <div className="flex shrink-0 items-center gap-2">
+            <Button variant="ghost" size="sm" asChild className="hover:bg-white/10">
+              <a
+                href="https://avante-blond.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Abrir o Avante Questionários em outra aba"
+              >
+                <ClipboardCheck className="size-4" />
+                <span className="hidden sm:inline">Avante Questionários</span>
+              </a>
+            </Button>
             <span className="hidden rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold sm:inline">
               {roles.length > 0
                 ? roles.map((r) => roleLabel(r as AppRole)).join(" · ")
