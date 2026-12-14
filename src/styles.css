@@ -186,3 +186,31 @@
     color: var(--color-foreground);
   }
 }
+
+/*
+ * Barra de rolagem do menu de abas no cabeçalho azul.
+ * Chrome, Edge e Safari usam ::-webkit-scrollbar (fina, sem setas, trilho
+ * transparente). O Firefox não conhece essas regras e usa scrollbar-color.
+ */
+@utility scrollbar-header {
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: oklch(1 0 0 / 30%);
+    border-radius: 9999px;
+  }
+  &:hover::-webkit-scrollbar-thumb {
+    background-color: oklch(1 0 0 / 50%);
+  }
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
+  @supports (-moz-appearance: none) {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(1 0 0 / 35%) transparent;
+  }
+}

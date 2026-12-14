@@ -155,7 +155,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Button>
           </div>
         </div>
-        <nav className="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-2 pb-1">
+        <nav className="scrollbar-header mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-2 pb-1">
           {groups.map((group, groupIndex) => (
             <div key={group.id} className="flex shrink-0 items-center gap-1">
               {groupIndex > 0 && (
