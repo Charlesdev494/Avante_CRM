@@ -1,0 +1,124 @@
+<!--
+  E-mail de confirmação de acesso — AVANTE Dashboard (CRM).
+
+  O cadastro do CRM confirma só por link (não há tela de código), por isso
+  este e-mail não usa {{ .Token }}.
+
+  Escrito para cliente de e-mail, não para navegador: layout em tabela, CSS
+  inline e nenhuma imagem externa. Gmail, Outlook e afins descartam <style> no
+  <head>, quebram flex/grid e bloqueiam imagem remota por padrão — por isso o
+  logo é feito com texto e o botão tem a estrutura em tabela que o Outlook
+  entende.
+
+  Cores da marca (src/styles.css): azul AVANTE #0e335c (--primary), detalhe #9fc0e8.
+  Em hex porque nenhum cliente de e-mail suporta oklch().
+
+  Variáveis do Supabase: {{ .ConfirmationURL }}, {{ .Email }}, {{ .SiteURL }}.
+-->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">
+  Confirme seu e-mail para ativar o acesso ao AVANTE Dashboard.
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+       style="background-color:#eef2f6;margin:0;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <tr>
+    <td align="center">
+
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"
+             style="width:100%;max-width:600px;background-color:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(14,51,92,0.12);">
+
+        <!-- Cabeçalho -->
+        <tr>
+          <td style="background-color:#0e335c;padding:28px 32px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="padding-right:10px;font-size:26px;line-height:26px;color:#9fc0e8;">&#10003;</td>
+                <td>
+                  <div style="color:#ffffff;font-size:17px;font-weight:600;letter-spacing:0.3px;">AVANTE Dashboard</div>
+                  <div style="color:rgba(255,255,255,0.65);font-size:12px;padding-top:2px;">Acesso da equipe</div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Corpo -->
+        <tr>
+          <td style="padding:36px 32px 8px 32px;">
+            <h1 style="margin:0 0 16px 0;font-size:22px;line-height:1.3;color:#0e335c;font-weight:700;">
+              Confirme seu acesso
+            </h1>
+            <p style="margin:0 0 14px 0;font-size:15px;line-height:1.65;color:#3d4f66;">
+              Recebemos um pedido de acesso à equipe com o e-mail
+              <strong style="color:#0e335c;">{{ .Email }}</strong>.
+            </p>
+            <p style="margin:0 0 28px 0;font-size:15px;line-height:1.65;color:#3d4f66;">
+              Clique no botão abaixo para confirmar seu e-mail. Depois disso, a coordenação libera o seu perfil no sistema.
+            </p>
+          </td>
+        </tr>
+
+        <!-- Botão -->
+        <tr>
+          <td style="padding:0 32px 28px 32px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center" bgcolor="#0e335c" style="border-radius:8px;">
+                  <a href="{{ .ConfirmationURL }}"
+                     style="display:inline-block;padding:14px 30px;font-size:15px;font-weight:600;
+                            color:#ffffff;text-decoration:none;border-radius:8px;">
+                    Confirmar meu e-mail
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Link alternativo: alguns clientes desmontam o botão -->
+        <tr>
+          <td style="padding:0 32px 28px 32px;">
+            <p style="margin:0 0 6px 0;font-size:12px;line-height:1.5;color:#7a8899;">
+              Se o botão não funcionar, copie e cole este endereço no navegador:
+            </p>
+            <p style="margin:0;font-size:12px;line-height:1.5;word-break:break-all;">
+              <a href="{{ .ConfirmationURL }}" style="color:#0e335c;text-decoration:underline;">{{ .ConfirmationURL }}</a>
+            </p>
+          </td>
+        </tr>
+
+        <!-- Avisos -->
+        <tr>
+          <td style="padding:0 32px 32px 32px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                   style="background-color:#eef3f9;border-left:3px solid #0e335c;border-radius:6px;">
+              <tr>
+                <td style="padding:14px 16px;">
+                  <p style="margin:0 0 8px 0;font-size:13px;line-height:1.6;color:#3d4f66;">
+                    O link vale por <strong>1 hora</strong> e só pode ser usado uma vez.
+                  </p>
+                  <p style="margin:0;font-size:13px;line-height:1.6;color:#3d4f66;">
+                    <strong>Não pediu esse acesso?</strong> Pode ignorar este e-mail — nada será ativado.
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Rodapé -->
+        <tr>
+          <td style="background-color:#f7f9fb;padding:20px 32px;border-top:1px solid #e4eaf0;">
+            <p style="margin:0 0 4px 0;font-size:12px;line-height:1.5;color:#7a8899;">
+              Dr. Charles Oliveira &middot; AVANTE Dashboard
+            </p>
+            <p style="margin:0;font-size:11px;line-height:1.5;color:#9aa7b5;">
+              Mensagem automática — não responda a este e-mail.
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
