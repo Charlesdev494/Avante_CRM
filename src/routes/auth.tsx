@@ -127,18 +127,6 @@ function AuthPage() {
                 <Button type="submit" className="w-full" disabled={loading}>
                   Entrar
                 </Button>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  className="w-full"
-                  disabled={loading}
-                  onClick={() => void doSignIn("demo@clinica.test", "Demo!2026Dor")}
-                >
-                  Entrar no modo demonstração
-                </Button>
-                <p className="text-center text-xs text-muted-foreground">
-                  Modo demonstração: perfil administrador, com pacientes e ações de exemplo.
-                </p>
               </form>
             </TabsContent>
 
